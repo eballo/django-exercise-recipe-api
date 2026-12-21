@@ -3,8 +3,8 @@ services:
     build:
       context: .
     ports:
-      - "8000:8000"
-      - "5678:5678"
+      - "${APP_HOST_PORT:-8600}:8000"
+      - "${DEBUG_HOST_PORT:-5679}:5678"
     user: root
     volumes:
       - ./app/:/app
@@ -24,7 +24,7 @@ services:
   db:
     image: postgres:17-alpine
     ports:
-      - "5432:5432"
+      - "${DB_HOST_PORT:-5439}:5432"
     environment:
       - POSTGRES_DB=app
       - POSTGRES_USER=postgres
